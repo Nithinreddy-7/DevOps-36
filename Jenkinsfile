@@ -1,9 +1,7 @@
-
 pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
                 echo 'Checking out source code...'
@@ -14,8 +12,8 @@ pipeline {
         stage('Verify Files') {
             steps {
                 echo 'Checking project files...'
-                sh 'ls -la'
-                sh 'test -f UserRegistration.html'
+                bat 'dir'
+                bat 'if exist UserRegistration.html (echo File found) else (exit 1)'
             }
         }
 
@@ -29,8 +27,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing HTML project...'
-                sh 'test -f UserRegistration.html'
-                echo 'HTML file exists. Test passed!'
+                bat 'if exist UserRegistration.html (echo Test passed!) else (exit 1)'
             }
         }
     }
@@ -39,7 +36,6 @@ pipeline {
         success {
             echo 'CI Pipeline completed successfully!'
         }
-
         failure {
             echo 'CI Pipeline failed. Check the console output.'
         }
