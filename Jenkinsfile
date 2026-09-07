@@ -13,7 +13,7 @@ pipeline {
             steps {
                 echo 'Checking project files...'
                 bat 'dir'
-                bat 'if exist UserRegistration.html (echo File found) else (exit 1)'
+                bat 'if exist event-registration-form\\UserRegistration.html (echo File found) else (exit 1)'
             }
         }
 
@@ -27,7 +27,7 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Testing HTML project...'
-                bat 'if exist UserRegistration.html (echo Test passed!) else (exit 1)'
+                bat 'if exist event-registration-form\\UserRegistration.html (echo Test passed!) else (exit 1)'
             }
         }
     }
